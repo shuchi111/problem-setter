@@ -62,10 +62,10 @@ One integer: the number of valid splits, modulo $10^9 + 7$.
 
 **Output**
 ```
-10
+8
 ```
 
-**Note:** Crystal with frequency 7 has bits 0, 1, 2 set, so it cannot be grouped with crystals having those bits.
+**Note:** Crystal with frequency 7 has bits 0, 1, 2 set, so it must be alone. The remaining crystals [1,2,4,8] have no overlapping bits.
 
 ### Example 4
 

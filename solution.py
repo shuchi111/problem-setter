@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """Crystal Resonance - O(n * 31) solution."""
 
 import sys
@@ -16,36 +16,32 @@ def solve(a: list[int]) -> int:
     dp = [0] * (n + 1)
     dp[0] = 1
 
+    # prefix_sum[i] = sum(dp[0] + ... + dp[i])
+    prefix_sum = [0] * (n + 1)
+    prefix_sum[0] = 1
+
     # last[b] = most recent position where bit b appeared
     last = [-1] * BITS
-
-    # Current range of valid j values: [ptr, R]
-    R = -1  # rightmost valid j
-    ptr = 0  # leftmost valid j we're tracking
-    current_sum = 0  # sum of dp[j] for j in [ptr, R]
+    L = 0  # leftmost valid position
 
     for i in range(1, n + 1):
         val = a[i - 1]
-        new_R = i - 1  # minimum: segment just [i, i]
 
-        # Update new_R based on bit conflicts
+        # Update L based on bit conflicts
         for b in range(BITS):
             if (val >> b) & 1:
-                if last[b] != -1:
-                    new_R = min(new_R, last[b])
+                if last[b] >= L:
+                    L = last[b] + 1
                 last[b] = i - 1
 
-        # Remove positions that are no longer valid
-        while ptr <= R and ptr > new_R:
-            current_sum = (current_sum - dp[ptr]) % MOD
-            ptr += 1
+        # dp[i] = sum(dp[L] + ... + dp[i-1])
+        # Using prefix sums: sum(dp[L..i-1]) = prefix_sum[i-1] - prefix_sum[L-1]
+        if L == 0:
+            dp[i] = prefix_sum[i - 1]
+        else:
+            dp[i] = (prefix_sum[i - 1] - prefix_sum[L - 1]) % MOD
 
-        # Add position i-1 if it's valid
-        if new_R >= i - 1:
-            current_sum = (current_sum + dp[i - 1]) % MOD
-
-        R = new_R
-        dp[i] = current_sum
+        prefix_sum[i] = (prefix_sum[i - 1] + dp[i]) % MOD
 
     return dp[n] % MOD
 
