@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Wrong: greedy longest silent prefix."""
+"""Wrong: Greedy approach - always takes longest possible stable prefix."""
 
 import sys
 
@@ -7,9 +6,11 @@ MOD = 10**9 + 7
 BITS = 31
 
 
-def longest_silent_prefix(a: list[int], start: int) -> int:
+def longest_stable_prefix(a: list[int], start: int) -> int:
+    """Find longest stable prefix starting at position start."""
     cnt = [0] * BITS
     best = start
+
     for end in range(start, len(a)):
         x = a[end]
         bad = False
@@ -21,23 +22,29 @@ def longest_silent_prefix(a: list[int], start: int) -> int:
         if bad:
             break
         best = end
+
     return best
 
 
 def main() -> None:
     data = list(map(int, sys.stdin.buffer.read().split()))
     n = data[0]
-    a = data[1 : 1 + n]
-    ans = 0
+    a = data[1:1 + n]
+
+    # Greedy: always take longest possible prefix
+    count = 0
     pos = 0
+
     while pos < n:
-        end = longest_silent_prefix(a, pos)
+        end = longest_stable_prefix(a, pos)
         if end < pos:
             print(0)
             return
         pos = end + 1
-        ans += 1
-    print(1 if ans else 0)  # bug: outputs 1 if greedy succeeds, not partition count
+        count += 1
+
+    # Wrong: returns count of groups instead of partition count
+    print(count % MOD)
 
 
 if __name__ == "__main__":
