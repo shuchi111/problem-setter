@@ -1,4 +1,3 @@
-
 """Crystal Resonance - O(n * 31) solution."""
 
 import sys
