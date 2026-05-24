@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Random test generator for Silent Partitions."""
+"""Random test generator for Crystal Resonance."""
 
 import argparse
 import random

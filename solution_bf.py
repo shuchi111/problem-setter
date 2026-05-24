@@ -4,7 +4,7 @@ MOD = 10**9 + 7
 BITS = 31
 
 
-def is_silent(a: list[int], l: int, r: int) -> bool:
+def is_stable(a: list[int], l: int, r: int) -> bool:
     cnt = [0] * BITS
     for i in range(l, r + 1):
         x = a[i]
@@ -24,7 +24,7 @@ def solve(a: list[int]) -> int:
             return 1
         total = 0
         for end in range(pos, n):
-            if is_silent(a, pos, end):
+            if is_stable(a, pos, end):
                 total = (total + dfs(end + 1)) % MOD
         return total
 
